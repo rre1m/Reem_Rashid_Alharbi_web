@@ -6,7 +6,7 @@
 {% if books %}
 <ul>
   {% for b in books %}
-    <li><strong>{{ b.title }}</strong> — {{ b.author }}</li>
+    <li><strong>{{ b.title }}</strong> — {{ b.author }}{% if b.price %} — ${{ b.price }}{% endif %}</li>
   {% endfor %}
 </ul>
 {% else %}

@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %} Book Statistics {% endblock title %}
+{% block content %}
+<h1>Book Statistics</h1>
+<ul>
+  <li>Number of books: {{ stats.count }}</li>
+  <li>Total price: {{ stats.total }}</li>
+  <li>Average price: {{ stats.avg }}</li>
+  <li>Maximum price: {{ stats.max }}</li>
+  <li>Minimum price: {{ stats.min }}</li>
+</ul>
+{% endblock content %}

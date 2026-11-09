@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Students per City {% endblock title %}
+{% block content %}
+<h1>Number of Students per City</h1>
+<ul>
+{% for row in data %}
+  <li>{{ row.address__city }} — {{ row.total }}</li>
+{% endfor %}
+</ul>
+{% endblock content %}
