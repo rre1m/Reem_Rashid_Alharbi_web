@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Oldest Book per Publisher {% endblock title %}
+{% block content %}
+<h1>Oldest Book per Publisher</h1>
+<ul>
+{% for p in publishers %}
+  <li>{{ p.name }} — {% if p.oldest_title %}{{ p.oldest_title }} ({{ p.oldest_date|date:"Y-m-d" }}){% else %}No books{% endif %}</li>
+{% endfor %}
+</ul>
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Price Stats per Publisher {% endblock title %}
+{% block content %}
+<h1>Price Statistics per Publisher</h1>
+<ul>
+{% for p in publishers %}
+  <li>{{ p.name }} — Avg: {{ p.avg_price }}, Min: {{ p.min_price }}, Max: {{ p.max_price }}</li>
+{% endfor %}
+</ul>
+{% endblock content %}

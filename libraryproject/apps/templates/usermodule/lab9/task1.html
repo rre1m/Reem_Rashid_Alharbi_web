@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Books Availability {% endblock title %}
+{% block content %}
+<h1>Books Availability Percentage</h1>
+<ul>
+{% for b in books %}
+  <li>{{ b.title }} — Quantity: {{ b.quantity }} — Availability: {{ b.percentage }}%</li>
+{% endfor %}
+</ul>
+{% endblock content %}

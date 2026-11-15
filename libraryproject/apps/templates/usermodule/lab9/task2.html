@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Publishers Stock {% endblock title %}
+{% block content %}
+<h1>Total Book Stock per Publisher</h1>
+<ul>
+{% for p in publishers %}
+  <li>{{ p.name }} — Total stock: {{ p.total_stock }}</li>
+{% endfor %}
+</ul>
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Highly Rated Books per Publisher {% endblock title %}
+{% block content %}
+<h1>Highly Rated Books (rating &ge; 4) per Publisher</h1>
+<ul>
+{% for p in publishers %}
+  <li>{{ p.name }} — Count: {{ p.high_rated_count }}, Quantity: {{ p.high_rated_quantity }}</li>
+{% endfor %}
+</ul>
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Filtered Book Count per Publisher {% endblock title %}
+{% block content %}
+<h1>Books with Price &gt; 50 and Quantity 1-4 per Publisher</h1>
+<ul>
+{% for p in publishers %}
+  <li>{{ p.name }} — Count: {{ p.filtered_count }}</li>
+{% endfor %}
+</ul>
+{% endblock content %}
