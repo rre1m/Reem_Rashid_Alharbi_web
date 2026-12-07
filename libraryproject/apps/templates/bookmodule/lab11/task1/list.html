@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 11 - Task 1 {% endblock title %}
+{% block content %}
+<h1>Students (one address each)</h1>
+<p>
+  <a href="{% url 'books.lab11_t1_add' %}">+ Add student</a> |
+  <a href="{% url 'books.lab11_t1_addaddress' %}">+ Add address</a>
+</p>
+{% if students %}
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>ID</th><th>Name</th><th>Age</th><th>City</th><th>Actions</th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.age }}</td>
+    <td>{{ s.address.city }}</td>
+    <td>
+      <a href="{% url 'books.lab11_t1_edit' s.id %}">Edit</a> |
+      <a href="{% url 'books.lab11_t1_delete' s.id %}" onclick="return confirm('Delete this student?');">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No students yet. Add an address first, then add a student.</p>
+{% endif %}
+{% endblock content %}

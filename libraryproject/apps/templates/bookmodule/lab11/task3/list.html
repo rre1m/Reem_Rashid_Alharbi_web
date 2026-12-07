@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 11 - Task 3 {% endblock title %}
+{% block content %}
+<h1>Products (with images)</h1>
+<p><a href="{% url 'books.lab11_t3_add' %}">+ Add product</a></p>
+{% if products %}
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Image</th><th>Actions</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.price }}</td>
+    <td><img src="{{ p.image.url }}" alt="{{ p.name }}" width="120"></td>
+    <td>
+      <a href="{% url 'books.lab11_t3_edit' p.id %}">Edit</a> |
+      <a href="{% url 'books.lab11_t3_delete' p.id %}" onclick="return confirm('Delete this product?');">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No products yet.</p>
+{% endif %}
+{% endblock content %}

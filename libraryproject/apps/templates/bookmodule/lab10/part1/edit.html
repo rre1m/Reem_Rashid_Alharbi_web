@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 10 - Edit Book {% endblock title %}
+{% block content %}
+<h1>Edit book #{{ book.id }}</h1>
+{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <p><label>Title: <input type="text" name="title" maxlength="50" value="{{ book.title }}" required></label></p>
+  <p><label>Author: <input type="text" name="author" maxlength="50" value="{{ book.author }}" required></label></p>
+  <p><label>Price: <input type="number" name="price" step="0.01" value="{{ book.price|stringformat:'s' }}"></label></p>
+  <p><label>Edition: <input type="number" name="edition" value="{{ book.edition }}"></label></p>
+  <button type="submit">Update</button>
+  <a href="{% url 'books.lab10_p1_list' %}">Cancel</a>
+</form>
+{% endblock content %}

@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 10 (Part 2) - List Books {% endblock title %}
+{% block content %}
+<h1>Books (Part 2: with Django forms)</h1>
+<p><a href="{% url 'books.lab10_p2_add' %}">+ Add a new book</a></p>
+{% if books %}
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>ID</th><th>Title</th><th>Author</th><th>Price</th><th>Edition</th><th>Actions</th></tr>
+  {% for b in books %}
+  <tr>
+    <td>{{ b.id }}</td>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.price }}</td>
+    <td>{{ b.edition }}</td>
+    <td>
+      <a href="{% url 'books.lab10_p2_edit' b.id %}">Edit</a> |
+      <a href="{% url 'books.lab10_p2_delete' b.id %}" onclick="return confirm('Delete this book?');">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No books yet.</p>
+{% endif %}
+{% endblock content %}
