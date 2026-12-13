@@ -26,3 +26,17 @@
     color: #777777;
     font-size: 14px;
 }
+/* Lab 12 messages */
+.alert {
+    padding: 8px 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
